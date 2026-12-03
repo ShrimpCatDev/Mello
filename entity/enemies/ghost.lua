@@ -2,14 +2,14 @@ local temp={}
 
 function temp:init(parent)
     self.parent=parent
-    self.items={}
     self.speed=32
     self.hp=5
     self.drops={
         "pear","pie"
     }
     self.hats={433,434,435,436}
-    self.timer=timer:new()
+
+    initEnemyFramework(self)
 end
 
 function temp:new(x,y)

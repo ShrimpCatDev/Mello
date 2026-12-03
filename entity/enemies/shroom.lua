@@ -2,13 +2,13 @@ local shroom={}
 
 function shroom:init(parent)
     self.parent=parent
-    self.items={}
     self.speed=45
     self.hp=3
     self.drops={
         "cherry","pie","pear"
     }
-    self.timer=timer:new()
+
+    initEnemyFramework(self)
 end
 
 function shroom:new(x,y)

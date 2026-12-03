@@ -107,6 +107,8 @@ function initEnemy(a)
     a.glow=0
     a.bw=1
     a.bh=1
+
+    if not a.anim then a.anim=anim.new({542},1000,"loop") end
 end
 
 function drawEnemy(v,func)
@@ -124,4 +126,9 @@ end
 function sfx(s)
     s:stop()
     s:play()
+end
+
+function initEnemyFramework(s)
+    s.timer=timer:new()
+    s.items={}
 end

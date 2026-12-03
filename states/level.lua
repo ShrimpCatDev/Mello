@@ -105,7 +105,8 @@ function level:initLevel(level)
     self.drawOpacity=1
 
     timer.tween(1.2,self.player,{x=spawnX,y=spawnY},"out-cubic",function()
-        self.world:update(self.player,math.floor(self.player.x+0.5),math.floor(self.player.y+0.5))
+        self.player.x,self.player.y=math.floor(self.player.x+0.5),math.floor(self.player.y+0.5)
+        self.world:update(self.player,self.player.x,self.player.y)
     end)
     timer.tween(1.5,self.map,{oy=0},"in-out-back",function()
         --timer.tween(0.2,self,{drawOpacity=1},"out-cubic")
