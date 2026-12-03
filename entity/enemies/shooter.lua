@@ -7,6 +7,7 @@ function shoot:init(parent)
     self.drops={
         "cherry"
     }
+    self.bulletTime=2
 
     initEnemyFramework(self)
 end
@@ -18,16 +19,47 @@ function shoot:new(x,y)
 
     a.anim=anim.new({452,453},250,"loop")
 
+    a.bt=0
+    a.bullets={}
+
     initEnemy(a)
     table.insert(self.items,a)
 
     return a
 end
 
+local function filter(item,other)
+    if other.flag then
+        if other.flag==1 then
+            return "slide"
+        else
+            return nil
+        end
+    end
+    return "cross"
+end
+
 function shoot:update(dt)
     self.timer:update(dt)
     for k,v in pairs(self.items) do
         v.glow=v.glow-dt
+        v.bt=v.bt+dt
+
+        if v.bt>=self.bulletTime then
+            v.bt=0
+            local b={x=v.x+3,y=v.y+2,w=4,h=4,anim=anim.new({456,457},40,"loop"),kind="ebullet",vx=100*-v.dir,vy=0,kill=false}
+            self.parent.world:add(b,b.x,b.y,b.w,b.h)
+            table.insert(v.bullets,b)
+
+            local s=assets.sfx.shoot1:clone()
+            s:setPitch(love.math.random(80,100)/100)
+            s:play()
+
+            if v.squish then timer.cancel(v.squish) end
+            v.squish=timer.tween(0.1,v,{bw=1.4,bh=0.6},"out-quad",function()
+                v.squish=timer.tween(0.14,v,{bw=1,bh=1},"out-elastic")
+            end)
+        end
 
         if v.x+(v.w/2)>=self.parent.player.x+(self.parent.player.w/2) then
             v.dir=1
@@ -64,17 +96,36 @@ function shoot:update(dt)
                 h.other:damage()
             end
         end
-    end
 
+        for _,b in ipairs(v.bullets) do
+            b.anim:update(dt)
+            b.x=b.x+b.vx*dt
+            local ax,ay,col,len=self.parent.world:move(b,b.x,b.y,filter)
+            b.x,b.y=ax,ay
+
+            for u,h in ipairs(col) do
+                if h.other.flag==1 and h.normal.x~=0 then
+                    b.kill=true
+                end
+                if h.other.kind=="player" then
+                    b.kill=true
+                    h.other:damage()
+                end
+            end
+            if b.x<-4 or b.x>conf.gw+4 then b.kill=true end
+        end
+        killStuff(self.parent.world,v.bullets)
+    end
     killStuff(self.parent.world,self.items)
 end
 
 function shoot:draw()
     dwrap(function()
         for k,v in pairs(self.items) do
-            drawEnemy(v,function(o)
-
-            end)
+            for _,b in ipairs(v.bullets) do
+                sheet:draw(b.anim:get(),b.x,b.y)
+            end
+            drawEnemy(v,function(o) end)
         end
     end)
 end
