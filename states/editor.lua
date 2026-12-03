@@ -34,7 +34,8 @@ function exp:enter(prev,name)
     self.spriteList={
         {id="shroom",sprite=468},
         {id="ghost",sprite=450},
-        {id="temp",sprite=542}
+        {id="temp",sprite=542},
+        {id="shooter",sprite=452}
     }
     self.selectedSprite=1
 

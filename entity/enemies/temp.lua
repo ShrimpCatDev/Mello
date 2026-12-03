@@ -23,6 +23,7 @@ function temp:new(x,y)
 end
 
 function temp:update(dt)
+    self.timer:update(dt)
     for k,v in pairs(self.items) do
         v.glow=v.glow-dt
 
