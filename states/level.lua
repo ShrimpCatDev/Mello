@@ -66,6 +66,7 @@ function level:initLevel(level)
             en.y=0
 
             timer.tween(math.random(7,10)/10,en,{x=en.px,y=en.py},"out-back",function()
+                en.x,en.y=v.x,v.y
                 self.world:update(en,math.floor(en.x+0.5),math.floor(en.y+0.5))
             end)
         end

@@ -5,7 +5,7 @@ function shoot:init(parent)
     self.speed=45
     self.hp=6
     self.drops={
-        "cherry"
+        "pear","pie","popsicle"
     }
     self.bulletTime=2
 
@@ -56,8 +56,8 @@ function shoot:update(dt)
             s:play()
 
             if v.squish then timer.cancel(v.squish) end
-            v.squish=timer.tween(0.1,v,{bw=1.4,bh=0.6},"out-quad",function()
-                v.squish=timer.tween(0.14,v,{bw=1,bh=1},"out-elastic")
+            v.squish=timer.tween(0.06,v,{bw=1.4,bh=0.6},"out-quad",function()
+                v.squish=timer.tween(0.1,v,{bw=1,bh=1},"out-back")
             end)
         end
 
