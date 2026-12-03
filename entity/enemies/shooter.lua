@@ -12,9 +12,9 @@ function shoot:init(parent)
     initEnemyFramework(self)
 end
 
-function shoot:new(x,y)
+function shoot:new(x,y,dir)
     local rnd={-1,1}
-    local a={x=x,y=y,id="shoot",kind="enemy",w=8,h=8,vx=0,vy=0,prevY=0,kill=false,hp=self.hp,dir=1}
+    local a={x=x,y=y,id="shoot",kind="enemy",w=8,h=8,vx=0,vy=0,prevY=0,kill=false,hp=self.hp,dir=dir or 1}
     self.parent.world:add(a,a.x,a.y,a.w,a.h)
 
     a.anim=anim.new({452,453},250,"loop")
@@ -47,7 +47,7 @@ function shoot:update(dt)
 
         if v.bt>=self.bulletTime then
             v.bt=0
-            local b={x=v.x+3,y=v.y+2,w=4,h=4,anim=anim.new({456,457},40,"loop"),kind="ebullet",vx=100*-v.dir,vy=0,kill=false}
+            local b={x=v.x+3,y=v.y+2,w=4,h=4,anim=anim.new({456,457},40,"loop"),kind="ebullet",vx=100*-v.dir,vy=0,kill=false,lt=3}
             self.parent.world:add(b,b.x,b.y,b.w,b.h)
             table.insert(v.bullets,b)
 
@@ -98,8 +98,12 @@ function shoot:update(dt)
         end
 
         for _,b in ipairs(v.bullets) do
+            b.lt=b.lt-dt
             b.anim:update(dt)
             b.x=b.x+b.vx*dt
+
+            wrap(b,self.parent.world)
+
             local ax,ay,col,len=self.parent.world:move(b,b.x,b.y,filter)
             b.x,b.y=ax,ay
 
@@ -112,7 +116,7 @@ function shoot:update(dt)
                     h.other:damage()
                 end
             end
-            if b.x<-4 or b.x>conf.gw+4 then b.kill=true end
+            if b.lt<=0 then b.kill=true end
         end
         killStuff(self.parent.world,v.bullets)
     end

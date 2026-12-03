@@ -11,9 +11,9 @@ function temp:init(parent)
     initEnemyFramework(self)
 end
 
-function temp:new(x,y)
+function temp:new(x,y,dir)
     local rnd={-1,1}
-    local a={x=x,y=y,id="temp",kind="enemy",w=8,h=8,vx=0,vy=0,prevY=0,kill=false,hp=self.hp,dir=1}
+    local a={x=x,y=y,id="temp",kind="enemy",w=8,h=8,vx=0,vy=0,prevY=0,kill=false,hp=self.hp,dir=dir or 1}
     self.parent.world:add(a,a.x,a.y,a.w,a.h)
 
     initEnemy(a)

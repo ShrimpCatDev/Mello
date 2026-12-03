@@ -11,9 +11,9 @@ function shroom:init(parent)
     initEnemyFramework(self)
 end
 
-function shroom:new(x,y)
+function shroom:new(x,y,dir)
     local rnd={-1,1}
-    local a={dir=rnd[love.math.random(1,2)],x=x,y=y,id="shroom",kind="enemy",w=8,h=8,vx=self.speed,vy=0,prevY=0,kill=false,hp=self.hp,gonnaJump=false,jumping=false}
+    local a={dir=dir or rnd[love.math.random(1,2)],x=x,y=y,id="shroom",kind="enemy",w=8,h=8,vx=self.speed,vy=0,prevY=0,kill=false,hp=self.hp,gonnaJump=false,jumping=false}
     a.vx=self.speed*a.dir
     a.animRun=anim.new({468,469,470},80,"loop")
     a.animJump=anim.new({471},80,"loop")

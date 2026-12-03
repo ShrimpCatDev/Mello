@@ -61,7 +61,7 @@ function level:initLevel(level)
     for k,v in ipairs(self.map.data.sprites) do
         local e=self.enemies[v.id]
         if e then
-            local en=e:new(v.x,v.y)
+            local en=e:new(v.x,v.y,v.dir)
             en.px,en.py=v.x,v.y
             en.y=0
 

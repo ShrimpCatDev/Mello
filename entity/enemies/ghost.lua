@@ -12,9 +12,9 @@ function temp:init(parent)
     initEnemyFramework(self)
 end
 
-function temp:new(x,y)
+function temp:new(x,y,dir)
     local rnd={-1,1}
-    local a={x=x,y=y,id="temp",kind="enemy",w=8,h=8,vx=0,vy=0,prevY=0,kill=false,hp=self.hp,dir=rnd[love.math.random(1,2)],dy=rnd[love.math.random(1,2)],hy=0,hvy=0}
+    local a={x=x,y=y,id="temp",kind="enemy",w=8,h=8,vx=0,vy=0,prevY=0,kill=false,hp=self.hp,dir=dir or rnd[love.math.random(1,2)],dy=rnd[love.math.random(1,2)],hy=0,hvy=0}
     self.parent.world:add(a,a.x,a.y,a.w,a.h)
     a.anim=anim.new({450,451},250,"loop")
     a.hat=self.hats[love.math.random(1,#self.hats)]

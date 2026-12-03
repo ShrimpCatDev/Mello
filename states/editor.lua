@@ -99,6 +99,13 @@ function exp:enter(prev,name)
             self.selectedBg=k
         end
     end
+
+    for k,v in pairs(self.sprites) do
+        if not v.dir then 
+            v.dir=1 
+            print("added dir")
+        end
+    end
 end
 
 function exp:update(dt)
@@ -161,8 +168,13 @@ function exp:draw()
                 if self.bar.mode==3 then
                     lg.setColor(1,1,1,1)
                 end
+
                 for k,v in ipairs(self.sprites) do
-                    self.map:drawTile(v.sprite,v.x,v.y)
+                    local o=0
+                    if v.dir==-1 then
+                        o=8
+                    end
+                    sheet:draw(v.sprite,v.x+o,v.y,0,v.dir,1)
                 end
 
                 if self.bar.mode==3 and not self.drag.active then
@@ -295,7 +307,7 @@ function exp:mousepressed(x,y,b)
                 end
                 if not got then
                     local s=self.spriteList[self.selectedSprite]
-                    table.insert(self.sprites,{id=s.id,x=mx,y=my,sprite=s.sprite,w=8,h=8,canRemove=true,kill=false})
+                    table.insert(self.sprites,{id=s.id,x=mx,y=my,sprite=s.sprite,w=8,h=8,canRemove=true,kill=false,dir=1})
                 end
             end
         elseif b==2 then
@@ -312,6 +324,14 @@ function exp:mousepressed(x,y,b)
                     end
                 end
             end
+        elseif b==3 and self.bar.mode==3 then
+            print("meow")
+            for k,v in ipairs(self.sprites) do
+                if math.collision(v.x,v.y,v.w,v.h,mx,my,1,1) then
+                    v.dir=v.dir*-1
+                    print("meow (slowed)")
+                end
+            end
         end
     end
 end
@@ -321,6 +341,29 @@ function exp:mousereleased(x,y,b)
     if inside and b==1 then
         if self.bar.mode==3 and self.drag.active then
             self.drag.active=nil
+        end
+    end
+end
+
+function exp:wheelmoved(x,y)
+    if self.bar.mode==2 then
+        if y>0 then
+            self.selectedFlag=self.selectedFlag+1
+        end
+        if y<0 then
+            self.selectedFlag=self.selectedFlag-1
+        end
+    elseif self.bar.mode==3 then
+        if y>0 then
+            self.selectedSprite=self.selectedSprite+1
+        end
+        if y<0 then
+            self.selectedSprite=self.selectedSprite-1
+        end
+        if self.selectedSprite<1 then
+            self.selectedSprite=#self.spriteList
+        elseif self.selectedSprite>#self.spriteList then
+            self.selectedSprite=1
         end
     end
 end
