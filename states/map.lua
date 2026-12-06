@@ -3,7 +3,6 @@ local map={}
 function map:enter()
     shove.createLayer("map")
     self.options=require("utils/settings")
-    --self.options:init()
 
     self.reflection=lg.newCanvas(conf.gw,conf.gh)
 
@@ -28,15 +27,46 @@ function map:enter()
     self.waveShader:send("ofsX",0)
     self.waveShader:send("ofsY",0)
     self.waveShader:send("col",color("#ffffff",1))
+
+    assets.music.map:setLooping(true)
+    assets.music.map:play()
+
+    self.timer=timer:new()
+
+    self.waveLines={}
+
+    for i=0,20 do
+        local t={y=math.random(0,conf.gh-1),w=math.random(4,10),kill=false}
+        t.x=math.random(0,conf.gw-t.w)
+        t.spd=math.random(5,7)+(t.y/8)
+        table.insert(self.waveLines,t)
+    end
+
+    self.timer:every(0.5,function()
+        local t={y=math.random(0,conf.gh-1),w=math.random(4,10),spd=math.random(5,14),kill=false}
+        t.x=conf.gw+t.w
+        table.insert(self.waveLines,t)
+    end)
 end
 
 function map:update(dt)
-    if not self.options.active then
-
-    end
-    self.options:update(dt)
     self.reflectionShader:send("time",love.timer.getTime())
     self.waveShader:send("time",love.timer.getTime())
+    self.timer:update(dt)
+
+    for k,v in pairs(self.waveLines) do
+        v.x=v.x-v.spd*dt
+        if v.x+v.w<0 then v.kill=true end
+    end
+    killStuff(nil,self.waveLines)
+    
+    if not self.options.active then
+        if input:pressed("pause") then
+            self.options:init()
+        end
+    end
+
+    self.options:update(dt)
 end
 
 function map:draw()
@@ -54,17 +84,23 @@ function map:draw()
 
     shove.beginDraw()
         shove.beginLayer("map")
-            lg.clear(color("#1a98e0"))
+            lg.clear(color("#1e5bb0"))
 
 
-            lg.setShader(self.waveShader)
+            --[[lg.setShader(self.waveShader)
                 lg.draw(assets.bgs.wave)
-            lg.setShader()
+            lg.setShader()]]
 
             lg.setShader(self.reflectionShader)
                 lg.draw(self.reflection)
             lg.setShader()
 
+            lg.setColor(color("#1a98e0"))
+            for k,v in pairs(self.waveLines) do
+                lg.rectangle("fill",v.x,v.y,v.w,1)
+            end
+
+            lg.setColor(1,1,1,1)
             for i=1,5 do
                 lg.draw(img,i*24-8,conf.gh/2-8+pos[i])
             end
