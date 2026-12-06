@@ -72,7 +72,7 @@ end
 
 function title:draw()
     shove.beginDraw()
-        shove.beginLayer("map")
+        shove.beginLayer("title")
              --colors for the bg
             local colors={
                 {0.05,0.05,0.1},

@@ -51,7 +51,8 @@ function shoot:update(dt)
             self.parent.world:add(b,b.x,b.y,b.w,b.h)
             table.insert(v.bullets,b)
 
-            local s=assets.sfx.shoot1:clone()
+            local s=assets.sfx.shoot1
+            s:stop()
             s:setPitch(love.math.random(80,100)/100)
             s:play()
 
