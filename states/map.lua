@@ -54,9 +54,13 @@ function map:enter()
         0,10,-12,4,-3
     }
 
+    local n={
+        "Castle Island", "Blizzard Island", "Sandy Island", "Ocean Island", "Lava Island"
+    }
+
     for i=1,5 do
         local x,y=i*24-8,conf.gh/2-8+pos[i]
-        table.insert(self.islands,{x=x,y=y})
+        table.insert(self.islands,{x=x,y=y,name=n[i]})
     end
 
     self.sel={
@@ -108,13 +112,11 @@ function map:update(dt)
         if input:pressed("left") then
             self.sel.i=self.sel.i-1
             if self.sel.i<1 then self.sel.i=#self.islands end
-            print(self.sel.i)
             m()
         end
         if input:pressed("right") then
             self.sel.i=self.sel.i+1
             if self.sel.i>#self.islands then self.sel.i=1 end
-            print(self.sel.i)
             m()
         end
         if input:pressed("jump") then
@@ -169,6 +171,27 @@ function map:draw()
                 sheet:draw(565,self.sel.x+8-3,self.sel.y-8+(math.cos(love.timer.getTime()*4)))
                 lg.draw(img,v.x,v.y)
             end
+
+            local t=self.islands[self.sel.i].name
+            local f=lg.getFont()
+            lg.setColor(0,0,0,1)
+            wprint(t,conf.gw/2-f:getWidth(t)/2+1,12+1,3,0.5,2)
+            lg.setColor(1,1,1,1)
+            wprint(t,conf.gw/2-f:getWidth(t)/2,12,3,0.5,2)
+
+
+
+            lg.setColor(0,0,0,1)
+            lg.rectangle("fill",0,conf.gh-f:getHeight()-1,conf.gw,16)
+
+            lg.setColor(1,1,1,1)
+            local t="Z: Confirm"
+            local f=lg.getFont()
+            lg.print(t,1,conf.gh-f:getHeight())
+
+            local t="X: Back"
+            local f=lg.getFont()
+            lg.print(t,conf.gw-f:getWidth(t)-1,conf.gh-f:getHeight())
 
             self.fade:draw()
 

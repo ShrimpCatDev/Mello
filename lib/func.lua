@@ -132,3 +132,11 @@ function initEnemyFramework(s)
     s.timer=timer:new()
     s.items={}
 end
+
+function wprint(t,x,y,speed,ofs,amp)
+    local f=lg.getFont()
+    for i=1,string.len(t) do
+        local w=f:getWidth(string.sub(t,1,i-1))
+        lg.print(string.sub(t,i,i),x+w,y+math.sin(love.timer.getTime()*speed+i*ofs)*amp)
+    end
+end
