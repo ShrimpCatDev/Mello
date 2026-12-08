@@ -129,7 +129,7 @@ function map:update(dt)
         end
         if input:pressed("jump") then
             self.fade:fade(0.5,0,1,"#000000",function()
-                gs.switch(states.level)
+                gs.switch(states.level,nil,self.sel.i)
             end)
         end
         if input:pressed("shoot") then
@@ -186,8 +186,6 @@ function map:draw()
             wprint(t,conf.gw/2-f:getWidth(t)/2+1,12+1,3,0.5,2)
             lg.setColor(1,1,1,1)
             wprint(t,conf.gw/2-f:getWidth(t)/2,12,3,0.5,2)
-
-
 
             lg.setColor(0,0,0,1)
             lg.rectangle("fill",0,conf.gh-f:getHeight()-1,conf.gw,16)

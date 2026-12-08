@@ -41,7 +41,7 @@ function level:initLevel(level)
     local l=level or 1
     self.map=require("map")
     self.map:init()
-    self.map:load("levels/level"..l..".json")
+    self.map:load("levels/level"..self.zone.."-"..l..".json")
     self.map:initBump(self.world)
     self.map.oy=0
 
@@ -148,7 +148,7 @@ function level:gameOver()
     --gs.switch(states.gameover,self.level,self.score)
 end
 
-function level:enter(prev,bootLevel)
+function level:enter(prev,bootLevel,zone)
     self.internalLevel=1
     self.timer=timer:new()
     
@@ -171,6 +171,7 @@ function level:enter(prev,bootLevel)
 
     self.first=true
     self.levelDone=false
+    self.zone=zone
     self.level=bootLevel or 1
     self:initLevel(self.level)
 
@@ -186,7 +187,7 @@ function level:enter(prev,bootLevel)
     self.over=false
     self.deadAnimDone=false
     
-    self.music=assets.music.level
+    self.music=data.zoneSongs[self.zone]
     self.music:setLooping(true)
     self.music:stop()
     self.music:play()
@@ -270,7 +271,8 @@ function level:update(dt)
             self.levelDone=true
             self.level=self.level+1
             self.internalLevel=self.internalLevel+1
-            if not love.filesystem.read("levels/level"..self.level..".json") then
+            --CHANGE THIS IF WORLD STUFF NEEDS BE CHANGE OUUUU
+            if not love.filesystem.read("levels/level"..self.zone.."-"..self.level..".json") then
                 self.level=1
             end
 
@@ -285,7 +287,7 @@ function level:update(dt)
             if input:pressed("jump") then
                 self.fade:fade(0.4,0,1,"#000000",function()
                     self.deadAnimDone=false
-                    gs.switch(states.level,self.level)
+                    gs.switch(states.level,self.level,self.zone)
                 end)
             end
             if input:pressed("shoot") then

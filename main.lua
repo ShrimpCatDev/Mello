@@ -34,8 +34,6 @@ end
 function love.load()
     version="v0.4a"
 
-    data=require("data")
-
     require('lib.require')
     json=require('lib.json')
 
@@ -52,6 +50,8 @@ function love.load()
     shove.setScalingFilter(conf.filter)
 
     assets=require('lib.cargo').init('assets')
+    
+    data=require("data")
 
     sheet=require('lib.sheet')
     tileset=sheet:init(assets.maps.tileset,8,8)

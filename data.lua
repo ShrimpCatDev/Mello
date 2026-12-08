@@ -5,5 +5,12 @@ return{
     },
     foods={
         "coconut","meat","turnip","popsicle"
+    },
+    zoneSongs={
+        assets.music.zones.castle,
+        assets.music.zones.winter,
+        assets.music.zones.castle,
+        assets.music.zones.castle,
+        assets.music.zones.castle
     }
 }
