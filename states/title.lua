@@ -17,7 +17,7 @@ function title:init()
         "Start",
         function(s)
             self.fade:fade(0.4,0,1,"#000000",function()
-                gs.switch(states.level)
+                gs.switch(states.map)
             end)
         end
     )

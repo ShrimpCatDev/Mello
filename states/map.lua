@@ -28,9 +28,6 @@ function map:enter()
     self.waveShader:send("ofsY",0)
     self.waveShader:send("col",color("#ffffff",1))
 
-    assets.music.map:setLooping(true)
-    assets.music.map:play()
-
     self.timer=timer:new()
 
     self.waveLines={}
@@ -56,6 +53,7 @@ function map:enter()
     local pos={
         0,10,-12,4,-3
     }
+
     for i=1,5 do
         local x,y=i*24-8,conf.gh/2-8+pos[i]
         table.insert(self.islands,{x=x,y=y})
@@ -65,9 +63,28 @@ function map:enter()
         i=1
     }
     self.sel.x,self.sel.y=self.islands[self.sel.i].x,self.islands[self.sel.i].y
+
+    self.introPlayed=false
+
+    self.music=assets.music.mapIntro
+    self.music:stop()
+    --self.music:setLooping(true)
+    self.music:setVolume(1-self.fade.opacity)
+    self.music:play()
 end
 
 function map:update(dt)
+    self.music:setVolume(1-self.fade.opacity)
+
+    if not self.introPlayed and not self.music:isPlaying() then
+        self.introPlayed=true
+
+        self.music=assets.music.map
+        self.music:setLooping(true)
+        self.music:setVolume(1-self.fade.opacity)
+        self.music:play()
+    end
+
     self.reflectionShader:send("time",love.timer.getTime())
     self.waveShader:send("time",love.timer.getTime())
     self.timer:update(dt)
@@ -84,7 +101,7 @@ function map:update(dt)
         self.sel.t=self.timer:tween(0.3,self.sel,{x=x,y=y},"out-cubic")
     end
 
-    if not self.options.active then
+    if not self.options.active and not self.fade.fading then
         if input:pressed("pause") then
             self.options:init()
         end
@@ -99,6 +116,17 @@ function map:update(dt)
             if self.sel.i>#self.islands then self.sel.i=1 end
             print(self.sel.i)
             m()
+        end
+        if input:pressed("jump") then
+            self.fade:fade(0.5,0,1,"#000000",function()
+                gs.switch(states.level)
+            end)
+        end
+        if input:pressed("shoot") then
+            self.fade:fade(0.5,0,1,"#000000",function()
+                self.music:stop()
+                gs.switch(states.title)
+            end)
         end
     end
 

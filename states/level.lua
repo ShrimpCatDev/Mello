@@ -141,7 +141,8 @@ function level:gameOver()
             self.player.anim.current=self.player.anim.die
         end)
         wait(2)
-        assets.music.die:play()
+        self.music=assets.music.die
+        self.music:play()
         self.deadAnimDone=true
     end)
     --gs.switch(states.gameover,self.level,self.score)
@@ -221,11 +222,11 @@ function level:enter(prev,bootLevel)
         end
     )
     self.pauseMenu:add(
-        "Return to title",
+        "Return to map",
         function()
             self.music:stop()
             self.fade:fade(0.4,0,1,"#000000",function()
-                gs.switch(states.title)
+                gs.switch(states.map)
             end)
         end
     )
@@ -249,6 +250,7 @@ function level:countEntities()
 end
 
 function level:update(dt)
+    self.music:setVolume(1-self.fade.opacity)
     if not self.paused then
         self.time=self.time+dt
         self.bg:update(dt)
