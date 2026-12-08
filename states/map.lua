@@ -47,6 +47,24 @@ function map:enter()
         t.x=conf.gw+t.w
         table.insert(self.waveLines,t)
     end)
+
+    self.fade=require("utils/fade")
+    self.fade:init()
+    self.fade:fade(0.5,1,0)
+
+    self.islands={}
+    local pos={
+        0,10,-12,4,-3
+    }
+    for i=1,5 do
+        local x,y=i*24-8,conf.gh/2-8+pos[i]
+        table.insert(self.islands,{x=x,y=y})
+    end
+
+    self.sel={
+        i=1
+    }
+    self.sel.x,self.sel.y=self.islands[self.sel.i].x,self.islands[self.sel.i].y
 end
 
 function map:update(dt)
@@ -60,9 +78,27 @@ function map:update(dt)
     end
     killStuff(nil,self.waveLines)
     
+    local m=function()
+        local x,y=self.islands[self.sel.i].x,self.islands[self.sel.i].y
+        if self.sel.t then self.timer:cancel(self.sel.t) end
+        self.sel.t=self.timer:tween(0.3,self.sel,{x=x,y=y},"out-cubic")
+    end
+
     if not self.options.active then
         if input:pressed("pause") then
             self.options:init()
+        end
+        if input:pressed("left") then
+            self.sel.i=self.sel.i-1
+            if self.sel.i<1 then self.sel.i=#self.islands end
+            print(self.sel.i)
+            m()
+        end
+        if input:pressed("right") then
+            self.sel.i=self.sel.i+1
+            if self.sel.i>#self.islands then self.sel.i=1 end
+            print(self.sel.i)
+            m()
         end
     end
 
@@ -101,9 +137,12 @@ function map:draw()
             end
 
             lg.setColor(1,1,1,1)
-            for i=1,5 do
-                lg.draw(img,i*24-8,conf.gh/2-8+pos[i])
+            for k,v in ipairs(self.islands) do
+                sheet:draw(565,self.sel.x+8-3,self.sel.y-8+(math.cos(love.timer.getTime()*4)))
+                lg.draw(img,v.x,v.y)
             end
+
+            self.fade:draw()
 
             self.options:draw()
         shove.endLayer()
