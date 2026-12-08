@@ -55,12 +55,20 @@ function map:enter()
     }
 
     local n={
-        "Castle Island", "Blizzard Island", "Sandy Island", "Ocean Island", "Lava Island"
+        "Castle Island", "Blizzard Island", "Sandy Island", "Coral Island", "Lava Island"
+    }
+
+    local imgs={
+        assets.sprites.islands.island1,
+        assets.sprites.islands.island2,
+        assets.sprites.islands.island3,
+        assets.sprites.islands.island4,
+        assets.sprites.islands.island5
     }
 
     for i=1,5 do
         local x,y=i*24-8,conf.gh/2-8+pos[i]
-        table.insert(self.islands,{x=x,y=y,name=n[i]})
+        table.insert(self.islands,{x=x,y=y,name=n[i],img=imgs[i]})
     end
 
     self.sel={
@@ -80,7 +88,7 @@ end
 function map:update(dt)
     self.music:setVolume(1-self.fade.opacity)
 
-    if not self.introPlayed and not self.music:isPlaying() then
+    if not self.introPlayed and self.music:tell()>=self.music:getDuration()-0.05 then
         self.introPlayed=true
 
         self.music=assets.music.map
@@ -139,12 +147,11 @@ function map:draw()
     local pos={
         0,10,-12,4,-3
     }
-    local img=assets.sprites.islands.island1
 
     lg.setCanvas(self.reflection)
         lg.clear()
-        for i=1,5 do
-            lg.draw(img,i*24-8,conf.gh/2-8+pos[i]+(img:getHeight()/2),0,1,-0.8,0,img:getHeight())
+        for k,v in ipairs(self.islands) do
+            lg.draw(v.img,v.x,v.y+(v.img:getHeight()/2),0,1,-0.8,0,v.img:getHeight())
         end
     lg.setCanvas()
 
@@ -168,9 +175,10 @@ function map:draw()
 
             lg.setColor(1,1,1,1)
             for k,v in ipairs(self.islands) do
-                sheet:draw(565,self.sel.x+8-3,self.sel.y-8+(math.cos(love.timer.getTime()*4)))
-                lg.draw(img,v.x,v.y)
+                lg.draw(v.img,v.x,v.y)
             end
+
+            sheet:draw(565,self.sel.x+8-3,self.sel.y-8+(math.cos(love.timer.getTime()*4)))
 
             local t=self.islands[self.sel.i].name
             local f=lg.getFont()
