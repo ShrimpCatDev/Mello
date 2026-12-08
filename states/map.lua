@@ -83,6 +83,15 @@ function map:enter()
     --self.music:setLooping(true)
     self.music:setVolume(1-self.fade.opacity)
     self.music:play()
+
+    self.birds={}
+    self.timer:every(5,function()
+        if #self.birds<2 then
+            local t={y=conf.gh,w=5,spd=math.random(5,8),kill=false}
+            t.x=math.random(0,conf.gw)
+            table.insert(self.birds,t)
+        end
+    end)
 end
 
 function map:update(dt)
@@ -106,6 +115,13 @@ function map:update(dt)
         if v.x+v.w<0 then v.kill=true end
     end
     killStuff(nil,self.waveLines)
+
+    for k,v in pairs(self.birds) do
+        v.x=v.x-v.spd*dt
+        v.y=v.y-v.spd*dt
+        if v.x+v.w<0 then v.kill=true end
+    end
+    killStuff(nil,self.birds)
     
     local m=function()
         local x,y=self.islands[self.sel.i].x,self.islands[self.sel.i].y
@@ -153,6 +169,12 @@ function map:draw()
         for k,v in ipairs(self.islands) do
             lg.draw(v.img,v.x,v.y+(v.img:getHeight()/2),0,1,-0.8,0,v.img:getHeight())
         end
+
+        local frames={548,549}
+        local time=love.timer.getTime()*4
+        for k,v in pairs(self.birds) do
+            sheet:draw(frames[math.floor((time+k)%#frames)+1],v.x,v.y+32)
+        end
     lg.setCanvas()
 
     shove.beginDraw()
@@ -176,6 +198,12 @@ function map:draw()
             lg.setColor(1,1,1,1)
             for k,v in ipairs(self.islands) do
                 lg.draw(v.img,v.x,v.y)
+            end
+
+            local frames={550,551}
+            local time=love.timer.getTime()*4
+            for k,v in pairs(self.birds) do
+                sheet:draw(frames[math.floor((time+k)%#frames)+1],v.x,v.y)
             end
 
             sheet:draw(565,self.sel.x+8-3,self.sel.y-8+(math.cos(love.timer.getTime()*4)))
