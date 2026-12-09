@@ -94,6 +94,9 @@ function love.load()
     states=require.tree('states')
 
     timer=require('lib.hump.timer')
+    
+    dialog=require("utils.dialog")
+    dialog:init()
 
     local s=love.filesystem.read("save.json")
     if s then s=json.decode(s) end

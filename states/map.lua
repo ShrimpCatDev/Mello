@@ -92,6 +92,8 @@ function map:enter()
             table.insert(self.birds,t)
         end
     end)
+    dialog:say("hello world i like to talk a lot\nand idk why")
+    dialog:say("i think its because im stupid, i dont know... what do you think?")
 end
 
 function map:update(dt)
@@ -130,7 +132,7 @@ function map:update(dt)
     end
 
     if not self.options.active and not self.fade.fading then
-        if true then
+        if not dialog.open then
             if input:pressed("pause") then
                 self.options:init()
             end
@@ -157,7 +159,7 @@ function map:update(dt)
             end
         else
             if input:pressed("jump") then
-                talkies.onAction()
+                dialog:advance()
             end
             if input:pressed("shoot") then
 
@@ -165,7 +167,7 @@ function map:update(dt)
         end
     end
 
-    --talkies.update(dt)
+    dialog:update(dt)
     self.options:update(dt)
 end
 
@@ -237,7 +239,7 @@ function map:draw()
             local f=lg.getFont()
             lg.print(t,conf.gw-f:getWidth(t)-1,conf.gh-f:getHeight())
 
-            --talkies.draw()
+            dialog:draw()
 
             self.fade:draw()
 
