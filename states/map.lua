@@ -92,8 +92,8 @@ function map:enter()
             table.insert(self.birds,t)
         end
     end)
-    dialog:say("hello world i like to talk a lot\nand idk why")
-    dialog:say("i think its because im stupid, i dont know... what do you think?")
+
+    dialog:demo()
 end
 
 function map:update(dt)
