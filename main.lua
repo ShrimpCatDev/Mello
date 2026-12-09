@@ -50,7 +50,7 @@ function love.load()
     shove.setScalingFilter(conf.filter)
 
     assets=require('lib.cargo').init('assets')
-    
+
     data=require("data")
 
     sheet=require('lib.sheet')
@@ -81,6 +81,15 @@ function love.load()
         pixel=lg.newImageFont("assets/fonts/pixel/round_6x6.png",[==[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-=()[]{}<>/*:#%!?.,'"@&$ ]==],1)
     }
     lg.setFont(fonts.pixel)
+
+    --[[talkies=require('lib.talkies')
+    talkies.textSpeed="medium"
+    talkies.font=fonts.pixel
+    talkies.padding=2
+    talkies.thickness=1
+    talkies.messageColor={1,1,1,1}
+    talkies.messageBackgroundColor={0,0,0,1}
+    talkies.messageBorderColor={1,1,1,1}]]
     
     states=require.tree('states')
 

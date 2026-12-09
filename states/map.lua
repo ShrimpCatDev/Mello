@@ -130,32 +130,42 @@ function map:update(dt)
     end
 
     if not self.options.active and not self.fade.fading then
-        if input:pressed("pause") then
-            self.options:init()
-        end
-        if input:pressed("left") then
-            self.sel.i=self.sel.i-1
-            if self.sel.i<1 then self.sel.i=#self.islands end
-            m()
-        end
-        if input:pressed("right") then
-            self.sel.i=self.sel.i+1
-            if self.sel.i>#self.islands then self.sel.i=1 end
-            m()
-        end
-        if input:pressed("jump") then
-            self.fade:fade(0.5,0,1,"#000000",function()
-                gs.switch(states.level,nil,self.sel.i)
-            end)
-        end
-        if input:pressed("shoot") then
-            self.fade:fade(0.5,0,1,"#000000",function()
-                self.music:stop()
-                gs.switch(states.title)
-            end)
+        if true then
+            if input:pressed("pause") then
+                self.options:init()
+            end
+            if input:pressed("left") then
+                self.sel.i=self.sel.i-1
+                if self.sel.i<1 then self.sel.i=#self.islands end
+                m()
+            end
+            if input:pressed("right") then
+                self.sel.i=self.sel.i+1
+                if self.sel.i>#self.islands then self.sel.i=1 end
+                m()
+            end
+            if input:pressed("jump") then
+                self.fade:fade(0.5,0,1,"#000000",function()
+                    gs.switch(states.level,nil,self.sel.i)
+                end)
+            end
+            if input:pressed("shoot") then
+                self.fade:fade(0.5,0,1,"#000000",function()
+                    self.music:stop()
+                    gs.switch(states.title)
+                end)
+            end
+        else
+            if input:pressed("jump") then
+                talkies.onAction()
+            end
+            if input:pressed("shoot") then
+
+            end
         end
     end
 
+    --talkies.update(dt)
     self.options:update(dt)
 end
 
@@ -226,6 +236,8 @@ function map:draw()
             local t="X: Back"
             local f=lg.getFont()
             lg.print(t,conf.gw-f:getWidth(t)-1,conf.gh-f:getHeight())
+
+            --talkies.draw()
 
             self.fade:draw()
 
