@@ -66,6 +66,8 @@ function map:enter()
         assets.sprites.islands.island5
     }
 
+    self.unlocked=2
+
     for i=1,5 do
         local x,y=i*24-8,conf.gh/2-8+pos[i]
         table.insert(self.islands,{x=x,y=y,name=n[i],img=imgs[i]})
@@ -147,9 +149,11 @@ function map:update(dt)
                 m()
             end
             if input:pressed("jump") then
-                self.fade:fade(0.5,0,1,"#000000",function()
-                    gs.switch(states.level,nil,self.sel.i)
-                end)
+                if self.sel.i<=self.unlocked then
+                    self.fade:fade(0.5,0,1,"#000000",function()
+                        gs.switch(states.level,nil,self.sel.i)
+                    end)
+                end
             end
             if input:pressed("shoot") then
                 self.fade:fade(0.5,0,1,"#000000",function()
@@ -179,8 +183,14 @@ function map:draw()
     lg.setCanvas(self.reflection)
         lg.clear()
         for k,v in ipairs(self.islands) do
+            if k<= self.unlocked then
+                lg.setColor(1,1,1,1)
+            else
+                lg.setColor(0,0,0,0.3)
+            end
             lg.draw(v.img,v.x,v.y+(v.img:getHeight()/2),0,1,-0.8,0,v.img:getHeight())
         end
+        lg.setColor(1,1,1,1)
 
         local frames={548,549}
         local time=love.timer.getTime()*4
@@ -209,8 +219,21 @@ function map:draw()
 
             lg.setColor(1,1,1,1)
             for k,v in ipairs(self.islands) do
+                if k<= self.unlocked then
+                    lg.setColor(1,1,1,1)
+                else
+                    lg.setColor(0,0,0,1)
+                end
+
                 lg.draw(v.img,v.x,v.y)
+
+                lg.setColor(1,1,1,1)
+                if k>self.unlocked then
+                    --lg.print("?",v.x+8-2,v.y+8-2+math.cos((-love.timer.getTime()*3)+(k*2)))
+                end
             end
+
+            lg.setColor(1,1,1,1)
 
             local frames={550,551}
             local time=love.timer.getTime()*4
@@ -221,6 +244,10 @@ function map:draw()
             sheet:draw(565,self.sel.x+8-3,self.sel.y-8+(math.cos(love.timer.getTime()*4)))
 
             local t=self.islands[self.sel.i].name
+            if self.sel.i>self.unlocked then
+                t="???"
+            end
+
             local f=lg.getFont()
             lg.setColor(0,0,0,1)
             wprint(t,conf.gw/2-f:getWidth(t)/2+1,12+1,3,0.5,2)
