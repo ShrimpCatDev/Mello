@@ -32,7 +32,7 @@ function loadData()
 end
 
 function love.load()
-    version="v0.4a"
+    version="v0.5a"
 
     require('lib.require')
     json=require('lib.json')
@@ -94,7 +94,7 @@ function love.load()
     states=require.tree('states')
 
     timer=require('lib.hump.timer')
-    
+
     dialog=require("utils.dialog")
     dialog:init()
 
