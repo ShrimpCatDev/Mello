@@ -93,7 +93,7 @@ function map:enter()
         end
     end)
 
-    dialog:demo()
+    --dialog:demo()
 end
 
 function map:update(dt)

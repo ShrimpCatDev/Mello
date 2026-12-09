@@ -91,6 +91,7 @@ function dlg:advance()
             if self.arrow.tween then self.timer:cancel(self.arrow.tween) end
             self.arrow.tween=self.timer:tween(0.2,self.arrow,{opacity=1},"out-cubic")
         else
+            if i.data.finish then i.data.finish() end
             table.remove(self.queue,1)
             if self.arrow.tween then self.timer:cancel(self.arrow.tween) end
             self.arrow.tween=self.timer:tween(0.2,self.arrow,{opacity=0},"out-cubic")

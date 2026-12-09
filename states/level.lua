@@ -272,13 +272,26 @@ function level:update(dt)
             self.level=self.level+1
             self.internalLevel=self.internalLevel+1
             --CHANGE THIS IF WORLD STUFF NEEDS BE CHANGE OUUUU
+
+            local canChange=true
             if not love.filesystem.read("levels/level"..self.zone.."-"..self.level..".json") then
-                self.level=1
+                --self.level=1
+                canChange=false
+                timer.after(0.5,function()
+                    self.active=false
+                    timer.after(0.8,function() 
+                        self.fade:fade(0.6,0,1,"#000000",function()
+                            gs.switch(states.map)
+                        end)
+                    end)
+                end)
             end
 
-            timer.after(0.5,function()
-                self:initLevel(self.level)
-            end)
+            if canChange then
+                timer.after(0.5,function()
+                    self:initLevel(self.level)
+                end)
+            end
             print("done!")
         end
     elseif self.over then
@@ -292,7 +305,7 @@ function level:update(dt)
             end
             if input:pressed("shoot") then
                 self.fade:fade(0.4,0,1,"#000000",function()
-                    gs.switch(states.title)
+                    gs.switch(states.map)
                 end)
             end
         end
@@ -438,8 +451,13 @@ function level:draw()
                     lg.print(t,conf.gw/2-f:getWidth(t)/2,self.player.y+self.player.h+2)
 
                     lg.setColor(color("#5f5666"))
-                    local t="Press Z to continue/X to quit"
-                    lg.print(t,conf.gw/2-f:getWidth(t)/2,conf.gh-f:getHeight())
+                    local t="Z: Try again"
+                    local f=lg.getFont()
+                    lg.print(t,1,conf.gh-f:getHeight())
+
+                    local t="X: Map"
+                    local f=lg.getFont()
+                    lg.print(t,conf.gw-f:getWidth(t)-1,conf.gh-f:getHeight())
                 end
             end
 
