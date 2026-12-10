@@ -239,7 +239,9 @@ function level:countEntities()
     local num=0
     for k,v in pairs(self.enemies) do
         for l,j in pairs(v.items) do
-            num=num+1
+            if not j.ignore then
+                num=num+1
+            end
         end
     end
 

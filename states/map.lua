@@ -195,7 +195,7 @@ function map:draw()
         local frames={548,549}
         local time=love.timer.getTime()*4
         for k,v in pairs(self.birds) do
-            sheet:draw(frames[math.floor((time+k)%#frames)+1],v.x,v.y+32)
+            sheet:draw(frames[math.floor((time+k)%#frames)+1],v.x+3,v.y+32)
         end
     lg.setCanvas()
 

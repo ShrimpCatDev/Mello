@@ -35,7 +35,11 @@ function exp:enter(prev,name)
         {id="shroom",sprite=468},
         {id="ghost",sprite=450},
         {id="temp",sprite=542},
-        {id="shooter",sprite=452}
+        {id="shooter",sprite=452},
+
+        {id="boss1",sprite=483},
+
+        {id="icicle",sprite=473}
     }
     self.selectedSprite=1
 
