@@ -348,7 +348,10 @@ function level:draw()
         local o=math.floor(self.drawOpacity*4+0.5)/4
         lg.setColor(1,1,1,o)
         lg.draw(self.spriteCanvas)
+
+        lg.setColor(1,1,1,1)
         self.particles.draw()
+        lg.setColor(1,1,1,1)
     lg.setCanvas(self.bgCanvas)
         self.bg:draw()
     lg.setCanvas()
@@ -361,7 +364,7 @@ function level:draw()
             lg.setColor(1,1,1,1)
 
             --shadow for the map and sprites
-            lg.setColor(0,0,0,1)
+            lg.setColor(0,0,0,0.6)
             lg.draw(self.shadow,1,1)
             lg.setColor(1,1,1,1)
             lg.draw(self.shadow)

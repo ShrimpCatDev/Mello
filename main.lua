@@ -105,7 +105,7 @@ function love.load()
 
     gs=require('lib.hump.gamestate')
     gs.registerEvents()
-    gs.switch(states.title)
+    gs.switch(states.map)
 end
 
 function love.update(dt)
