@@ -113,7 +113,7 @@ function exp:enter(prev,name)
 end
 
 function exp:update(dt)
-    self.bg:update()
+    self.bg:update(dt)
     local inside,mx,my=shove.mouseToViewport()
     self.mouse.x,self.mouse.y=mx,my
     if inside then
