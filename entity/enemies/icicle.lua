@@ -43,7 +43,7 @@ function ice:update(dt)
         v.x,v.y=ax,ay
 
         local pl=self.parent.player
-        if math.bet(v.x,v.w,pl.x,pl.w) then
+        if math.bet(v.x,v.w,pl.x,pl.w) and pl.y>v.y then
             v.canFall=true
         end
 

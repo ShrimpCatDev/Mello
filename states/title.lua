@@ -36,14 +36,14 @@ function title:init()
                 end)
             end
         )
-        self.menu:add(
+        --[[self.menu:add(
             "Start from level",
             function()
                 self.textInput:spawn(function(output)
                     gs.switch(states.level,tonumber(output))
                 end)
             end
-        )
+        )]]
     end
 
     if conf.build~="web" then

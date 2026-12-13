@@ -61,7 +61,7 @@ function level:initLevel(level)
     for k,v in ipairs(self.map.data.sprites) do
         local e=self.enemies[v.id]
         if e then
-            local en=e:new(v.x,v.y,v.dir)
+            local en=e:new(v.x,v.y,v.dir,v.data or {})
             en.px,en.py=v.x,v.y
             en.y=0
 
@@ -253,6 +253,7 @@ function level:countEntities()
 end
 
 function level:update(dt)
+    dialog:update(dt)
     self.music:setVolume(1-self.fade.opacity)
     if not self.paused then
         self.time=self.time+dt
@@ -261,7 +262,7 @@ function level:update(dt)
 
     self.timer:update(dt)
     self.map:update(dt)
-    if self.active and not self.paused then
+    if self.active and not self.paused and not dialog.open then
         self.items:update(dt)
         self.player:update(dt)
         for k,v in pairs(self.enemies) do
@@ -310,6 +311,10 @@ function level:update(dt)
                     gs.switch(states.map)
                 end)
             end
+        end
+    elseif dialog.open then
+        if input:pressed("jump") then
+            dialog:advance()
         end
     end
 
@@ -467,6 +472,7 @@ function level:draw()
             end
 
             --the cool fade lol hi lol
+            dialog:draw()
             self.fade:draw()
         shove.endLayer()
     shove.endDraw()

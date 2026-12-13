@@ -27,7 +27,7 @@ end
 
 function bg:draw()
     --lg.draw(assets.bgs.mountains)
-    lg.clear()
+    lg.clear(color("#0c0c1a"))
     local colors={
         color("#3b3343"),
         color("#5f5666"),

@@ -165,9 +165,6 @@ function map:update(dt)
             if input:pressed("jump") then
                 dialog:advance()
             end
-            if input:pressed("shoot") then
-
-            end
         end
     end
 
