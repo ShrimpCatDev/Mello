@@ -13,7 +13,7 @@ end
 
 function sign:new(x,y,dir,data)
     local rnd={-1,1}
-    local a={x=x,y=y,id="sign",kind="enemy",w=8,h=8,vx=0,vy=0,prevY=0,kill=false,hp=self.hp,dir=dir or 1}
+    local a={x=x,y=y,id="sign",kind="enemy",w=8,h=8,vx=0,vy=0,prevY=0,kill=false,hp=self.hp,dir=dir or 1,ignore=true}
     a.data=data or {}
     self.parent.world:add(a,a.x,a.y,a.w,a.h)
 

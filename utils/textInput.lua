@@ -14,7 +14,8 @@ function text:draw()
         lg.setColor(0,0,0,0.4)
         lg.rectangle("fill",0,0,conf.gw,conf.gh)
         lg.setColor(1,1,1,1)
-        lg.print(self.text..".",1,1)
+        --lg.print(self.text..".",1,1)
+        lg.printf(self.text..".",1,1,conf.gw-2,"left")
     end
 end
 
@@ -37,6 +38,9 @@ function text:key(k)
         end
         if k=="escape" then
             self.open=false
+            self.text=""
+        end
+        if k=="delete" then
             self.text=""
         end
     end

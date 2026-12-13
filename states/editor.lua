@@ -113,6 +113,12 @@ function exp:enter(prev,name)
     end
 
     for k,v in pairs(self.sprites) do
+        for _,definition in ipairs(self.spriteList) do
+            if definition.id==v.id and definition.func then
+                v.func=definition.func
+                break
+            end
+        end
         if not v.dir then 
             v.dir=1 
             print("added dir")
