@@ -29,6 +29,8 @@ function loadData()
         save.options.fullscreen=save.options.fullscreen or false
         love.window.setFullscreen(save.options.fullscreen)
     end
+
+    save.data=save.data or {}
 end
 
 function love.load()

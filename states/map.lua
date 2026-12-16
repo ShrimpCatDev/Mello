@@ -1,6 +1,11 @@
 local map={}
 
-function map:enter()
+function map:init()
+    save.data.score=save.data.score or 0
+    self.score=save.data.score
+end
+
+function map:enter(prev,score)
     shove.createLayer("map")
     self.options=require("utils/settings")
 
@@ -94,6 +99,12 @@ function map:enter()
             table.insert(self.birds,t)
         end
     end)
+
+    if score then
+        self.score=self.score+score
+        save.data.score=self.score
+        saveData()
+    end
 
     --dialog:demo()
 end
@@ -247,9 +258,10 @@ function map:draw()
 
             local f=lg.getFont()
             lg.setColor(0,0,0,1)
-            wprint(t,conf.gw/2-f:getWidth(t)/2+1,12+1,3,0.5,2)
+            local yy=20
+            wprint(t,conf.gw/2-f:getWidth(t)/2+1,yy+1,3,0.5,2)
             lg.setColor(1,1,1,1)
-            wprint(t,conf.gw/2-f:getWidth(t)/2,12,3,0.5,2)
+            wprint(t,conf.gw/2-f:getWidth(t)/2,yy,3,0.5,2)
 
             lg.setColor(0,0,0,1)
             lg.rectangle("fill",0,conf.gh-f:getHeight()-1,conf.gw,16)
@@ -262,6 +274,12 @@ function map:draw()
             local t="X: Back"
             local f=lg.getFont()
             lg.print(t,conf.gw-f:getWidth(t)-1,conf.gh-f:getHeight())
+
+            lg.setColor(0,0,0,1)
+            lg.rectangle("fill",0,0,conf.gw,f:getHeight()+1)
+
+            lg.setColor(1,1,1,1)
+            lg.print("Score: "..self.score,1,1)
 
             dialog:draw()
 

@@ -284,7 +284,7 @@ function level:update(dt)
                     self.active=false
                     timer.after(0.8,function() 
                         self.fade:fade(0.6,0,1,"#000000",function()
-                            gs.switch(states.map)
+                            gs.switch(states.map,self.score)
                         end)
                     end)
                 end)
