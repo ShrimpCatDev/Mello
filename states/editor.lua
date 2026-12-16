@@ -5,7 +5,7 @@ function exp:init()
     
 end
 
-function exp:enter(prev,name)
+function exp:reset(name)
     self.map=require("map")
     self.map:init()
     self.selectedTile=1
@@ -127,6 +127,14 @@ function exp:enter(prev,name)
             v.data={}
             print("added data")
         end
+    end
+end
+
+function exp:enter(prev,name,dontReset)
+    if dontReset then
+
+    else
+        self:reset(name)
     end
 end
 
@@ -329,6 +337,23 @@ function exp:keypressed(k)
             self.map.data.bg=self.bgIndex[self.selectedBg]
             self.bg=self.bgs[self.map.data.bg] 
             self.bg:init()
+        end
+        if k=="r" and love.keyboard.isDown("lctrl") then
+            local savedSprites={}
+            for i,sprite in ipairs(self.sprites) do
+                local savedSprite={}
+                for key,value in pairs(sprite) do
+                    if type(value)~="function" then
+                        savedSprite[key]=value
+                    end
+                end
+                savedSprites[i]=savedSprite
+            end
+            self.map.data.sprites=savedSprites
+            local data=json.encode(self.map.data)
+            love.filesystem.write("levels/level999-1.json",data)
+            print("saved level999-1.json")
+            gs.switch(states.level,1,999)
         end
     else
         self.textInput:key(k)

@@ -149,6 +149,7 @@ function level:gameOver()
 end
 
 function level:enter(prev,bootLevel,zone)
+    self.prev=prev
     self.internalLevel=1
     self.timer=timer:new()
     
@@ -222,16 +223,28 @@ function level:enter(prev,bootLevel,zone)
             self.options:init()
         end
     )
-    self.pauseMenu:add(
-        "Return to map",
-        function()
-            self.music:stop()
-            self.fade:fade(0.4,0,1,"#000000",function()
-                gs.switch(states.map)
-            end)
-        end
-    )
-
+    if self.prev==states.editor then
+        self.pauseMenu:add(
+            "Return to editor",
+            function()
+                self.music:stop()
+                self.fade:fade(0.4,0,1,"#000000",function()
+                    gs.switch(states.editor,nil,true)
+                end)
+            end
+        )
+    else
+        self.pauseMenu:add(
+            "Return to map",
+            function()
+                self.music:stop()
+                self.fade:fade(0.4,0,1,"#000000",function()
+                    gs.switch(states.map)
+                end)
+            end
+        )
+    end
+    
     self.time=0
 end
 
@@ -284,7 +297,12 @@ function level:update(dt)
                     self.active=false
                     timer.after(0.8,function() 
                         self.fade:fade(0.6,0,1,"#000000",function()
-                            gs.switch(states.map,self.score)
+                            if self.prev==states.editor then
+                                gs.switch(states.editor,nil,true)
+                            else
+                                gs.switch(states.map,self.score)
+                            end
+                            
                         end)
                     end)
                 end)
@@ -489,6 +507,12 @@ function level:keypressed(k)
         end
         if k=="p" then
             self.player:damage(10000)
+        end
+    end
+
+    if self.prev==states.editor then
+        if k=="f1" or (k=="e" and love.keyboard.isDown("lctrl")) then
+            gs.switch(states.editor,nil,true)
         end
     end
 end

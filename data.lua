@@ -1,4 +1,4 @@
-return{
+local d={
     specialItems={
         items={"speedPotion","healPotion","healthPotion"},
         spawnRate=2
@@ -14,3 +14,6 @@ return{
         assets.music.zones.castle
     }
 }
+d.zoneSongs[999]=assets.music.zones.castle
+
+return d
