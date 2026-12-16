@@ -9,6 +9,7 @@ function sign:init(parent)
     }
 
     initEnemyFramework(self)
+    self.time=0
 end
 
 function sign:new(x,y,dir,data)
@@ -20,7 +21,6 @@ function sign:new(x,y,dir,data)
 
     initEnemy(a)
     table.insert(self.items,a)
-    self.time=0
 
     return a
 end

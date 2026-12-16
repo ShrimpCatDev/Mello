@@ -32,7 +32,7 @@ function loadData()
 end
 
 function love.load()
-    version="v0.5a"
+    version="v0.5b"
 
     require('lib.require')
     json=require('lib.json')

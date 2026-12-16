@@ -34,6 +34,7 @@ function items:new(x,y,kinds,special)
     local a={x=x,y=y,id=k,kind="item",w=8,h=8,vx=0,vy=-90*0.6,prevY=0,kill=false,timer=5}
     a.func=d.func or false
     a.special=special or false
+    a.by=3
     self.parent.world:add(a,a.x,a.y,a.w,a.h)
     table.insert(self.items,a)
 
@@ -46,11 +47,11 @@ function items:update(dt)
     for k,v in pairs(self.items) do
         v.prevY=v.y
 
-        if not v.special then
+        --if not v.special then
             v.vy=v.vy+self.parent.world.gravity*0.6*dt
             v.x=v.x+v.vx*dt
             v.y=v.y+v.vy*dt
-        end
+        --end
 
         v.timer=v.timer-dt
         wrap(v,self.parent.world)
@@ -61,6 +62,10 @@ function items:update(dt)
         for _,h in ipairs(col) do
             if (h.other.flag==1 or h.other.flag==2) and h.normal.y<0 then
                 v.vy=0
+                if v.by>1 and v.vy==0 then
+                    v.by=v.by-1
+                    v.vy=-v.by*20
+                end
             end
 
             if h.other.flag==1 and h.normal.y>0 then

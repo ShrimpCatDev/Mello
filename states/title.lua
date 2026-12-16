@@ -36,14 +36,16 @@ function title:init()
                 end)
             end
         )
-        --[[self.menu:add(
+        self.menu:add(
             "Start from level",
             function()
                 self.textInput:spawn(function(output)
-                    gs.switch(states.level,tonumber(output))
+                    local a,b=string.match(output,"([^-]+)%-([^-]+)")
+                    print (a,b)
+                    gs.switch(states.level,tonumber(b),tonumber(a))
                 end)
             end
-        )]]
+        )
     end
 
     if conf.build~="web" then
